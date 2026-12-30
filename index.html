@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Test</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.test-info {
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.test-info p {
+    margin-top: 8px;
+}
+
+h2 {
+    margin: 25px 0 20px;
+    color: #1e40af;
+}
+
+.question {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.question h3 {
+    margin-bottom: 15px;
+    /*new*/
+    color:rgb(50,130,50);
+}
+
+.option {
+    display: block;
+    padding: 9px;
+    cursor: pointer;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+#downloadBtn {
+    background: #16a34a;
+    /*width: 100%;*/
+    margin-top: 30px;
+}
+
+#downloadBtn:hover {
+    background: #15803d;
+}
+
+textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 15px;
+    margin-top: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.result-box {
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    padding: 25px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.result-box h1 {
+    color: #16a34a;
+    font-size: 38px;
+    margin: 10px;
+}
+
+hr {
+    margin: 35px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* new codes  */
+.question pre{ margin-top:10px;  }
+.question cde{ color:rgb(170,140,120); font-weight:500;  }        
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Python Programming Test</h1>
+        <p>Test your Python programming knowledge</p>
+    </header>
+
+    <section class="test-info">
+        <h3>Test Instructions</h3>
+        <p>Answer all multiple-choice and coding questions.</p>
+        <p>Submit the MCQs to see your score.</p>
+    </section>
+
+    <!-- MCQ SECTION -->
+    <section>
+        <h2>Part 1: Multiple Choice Questions</h2>
+
+        <form id="mcqForm">
+            <div id="mcqContainer"></div>
+
+            <button type="submit" id="submitMcq">
+                Submit MCQs
+            </button>
+        </form>
+
+        <div id="result"></div>
+    </section>
+
+    <hr>
+
+    <!-- CODING SECTION -->
+    <section>
+        <h2>Part 2: Coding Questions</h2>
+
+        <div id="codingContainer"></div>
+    </section>
+
+    <button id="downloadBtn">
+        Submit Test & Download
+    </button>
+
+</div>
+
+
+
+<div id='trackerContainer'>
+    
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// =====================================
+// MCQ QUESTIONS ARRAY
+// =====================================
+
+
+const mcqQuestions = [
+  {
+    question: "Which keyword is used to define a function in Python?",
+    options: [
+      "func",
+      "def",
+      "function",
+      "define"
+    ],
+    answer: "def"
+  },
+
+  {
+    question: 
+
+    `Output of Program :
+<cde>    
+<pre>
+  L = [10,20,30]
+  L.insert(1,200)
+  print( L[2] )
+</pre></cde>
+    `
+    ,
+    options: [
+      "10",
+      "20",
+      "30",
+      "KeyError"
+    ],
+    answer: "20"
+  },
+
+
+  // Basic Python
+  {
+    question: "Which operator is used for exponentiation in Python?",
+    options: ["^", "**", "//", "%%"],
+    answer: "**"
+  },
+  {
+    question: `What is the output of 
+<cde><pre>
+  print(type('Hello'))
+</pre></cde>`,
+    options: [`class 'int'`, "class 'float'", "class 'str'", "class 'bool'"],
+    answer: "class 'str'"
+  },
+
+  // Functions
+  {
+    question: "Which keyword is used to return a value from a function?",
+    options: ["print", "break", "return", "yield"],
+    answer: "return"
+  },
+  {
+    question: "What happens if a function does not have a return statement?",
+    options: ["Returns 0", "Returns None", "Returns False", "Causes an error"],
+    answer: "Returns None"
+  },
+  {
+    question: `What is the output of the following code? 
+<cde><pre>
+  def add(a, b): 
+      return a + b; 
+  print(add(3, 4))
+</pre></cde>`,
+    options: ["34", "7", "3", "Error"],
+    answer: "7"
+  },
+
+  // Conditional Statements
+  {
+    question: "Which keyword is used to check a condition in Python?",
+    options: ["check", "if", "when", "condition"],
+    answer: "if"
+  },
+  {
+    question: `What is the output of the following code? 
+<cde><pre>
+  x = 10 
+  if x > 5: 
+      print('Yes') 
+  else: 
+      print('No')
+</pre></cde>`,
+    options: ["Yes", "No", "10", "Error"],
+    answer: "Yes"
+  },
+  {
+    question: "Which operator checks whether two values are equal?",
+    options: ["=", "!=", "==", ">="],
+    answer: "=="
+  },
+
+  // Loops
+  {
+    question: "Which loop is used to iterate over a sequence in Python?",
+    options: ["repeat", "foreach", "for", "loop"],
+    answer: "for"
+  },
+  {
+    question: "Which loop continues as long as a condition is True?",
+    options: ["for", "while", "do-while", "repeat"],
+    answer: "while"
+  },
+  {
+    question: `How many times will this loop execute? 
+<cde><pre>
+  for i in range(3):
+      print(i)
+</pre></cde>`,
+    options: ["2", "3", "4", "Infinite"],
+    answer: "3"
+  },
+  {
+    question: `What is the output of the following code?
+<cde><pre>
+  for i in range(1, 4):
+      print(i)
+</pre></cde>`,
+    options: ["0 1 2", "1 2 3", "1 2 3 4", "0 1 2 3"],
+    answer: "1 2 3"
+  },
+
+  // data structures
+  {
+    question: "Which data structure allows duplicate elements in Python?",
+    options: ["Set", "Tuple", "Both List and Tuple", "None"],
+    answer: "Both List and Tuple"
+  },
+  {
+    question: "Which data structure is immutable in Python?",
+    options: ["List", "Set", "Tuple", "Dictionary"],
+    answer: "Tuple"
+  },
+  {
+    question: "How to create an empty set in Python?",
+    options: ["{}", "[]", "()", "set()"],
+    answer: "set()"
+  },
+  {
+    question: "Which method is used to add an element to a set?",
+    options: ["append()", "add()", "insert()", "extend()"],
+    answer: "add()"
+  },
+  {
+    question: "Which list method removes and returns the last element by default?",
+    options: ["remove()", "delete()", "pop()", "clear()"],
+    answer: "pop()"
+  },
+  {
+    question: "Which operator is used to find the union of two sets in Python?",
+    options: ["&", "|", "-", "^"],
+    answer: "|"
+  },
+  {
+    question: "What is the output of len((10, 20, 30, 40))?",
+    options: ["3", "4", "5", "Error"],
+    answer: "4"
+  },
+  {
+    question: "Which method is used to insert an element at a specific position in a list?",
+    options: ["append()", "add()", "insert()", "extend()"],
+    answer: "insert()"
+  },
+// oop
+{
+    question: "What is OOP in Python?",
+    options: [
+        "Object Oriented Programming",
+        "Only Operator Programming",
+        "Object Operation Process",
+        "Optional Object Programming"
+    ],
+    answer: "Object Oriented Programming"
+},
+
+{
+    question: "Which keyword is used to create a class in Python?",
+    options: [
+        "define",
+        "class",
+        "object",
+        "new"
+    ],
+    answer: "class"
+},
+
+{
+    question: "Which method is automatically called when an object is created?",
+    options: [
+        "__start__",
+        "__init__",
+        "__create__",
+        "__object__"
+    ],
+    answer: "__init__"
+},
+
+{
+    question: "What is an object in Python?",
+    options: [
+        "A variable",
+        "An instance of a class",
+        "A function",
+        "A loop"
+    ],
+    answer: "An instance of a class"
+},
+
+{
+    question: "Which concept allows one class to acquire properties of another class?",
+    options: [
+        "Polymorphism",
+        "Abstraction",
+        "Inheritance",
+        "Encapsulation"
+    ],
+    answer: "Inheritance"
+},
+
+{
+    question: "What is Encapsulation?",
+    options: [
+        "Combining data and methods into a single unit",
+        "Creating multiple classes",
+        "Using loops inside classes",
+        "Creating global variables"
+    ],
+    answer: "Combining data and methods into a single unit"
+},
+
+{
+    question: "Which symbol is commonly used to indicate a protected attribute in Python?",
+    options: [
+        "#",
+        "_",
+        "@",
+        "$"
+    ],
+    answer: "_"
+},
+
+{
+    question: "What is Polymorphism in Python?",
+    options: [
+        "Using multiple variables",
+        "Ability of different objects to respond to the same method",
+        "Creating multiple classes",
+        "Using private variables"
+    ],
+    answer: "Ability of different objects to respond to the same method"
+},
+
+{
+    question: "Which function is used to check whether an object belongs to a particular class?",
+    options: [
+        "typeof()",
+        "belongs()",
+        "isinstance()",
+        "checkclass()"
+    ],
+    answer: "isinstance()"
+},
+
+{
+    question: "What is the correct syntax to create an object of a class Student?",
+    options: [
+        "Student = new Student()",
+        "obj = Student()",
+        "create Student()",
+        "object Student()"
+    ],
+    answer: "obj = Student()"
+},
+
+{
+    question: "Which special variable refers to the current object inside a class?",
+    options: [
+        "this",
+        "current",
+        "self",
+        "obj"
+    ],
+    answer: "self"
+},
+
+{
+    question: "What will happen if a child class does not define its own constructor?",
+    options: [
+        "Error occurs",
+        "Parent class constructor is called automatically",
+        "Object cannot be created",
+        "Constructor becomes empty"
+    ],
+    answer: "Parent class constructor is called automatically"
+},
+
+{
+    question: "Which type of inheritance involves one child class inheriting from one parent class?",
+    options: [
+        "Multiple Inheritance",
+        "Hierarchical Inheritance",
+        "Single Inheritance",
+        "Multilevel Inheritance"
+    ],
+    answer: "Single Inheritance"
+},
+
+{
+    question: "Which function returns the class of an object?",
+    options: [
+        "class()",
+        "typeof()",
+        "type()",
+        "objecttype()"
+    ],
+    answer: "type()"
+},
+
+{
+    question: "What is method overriding?",
+    options: [
+        "Creating multiple methods with same name in same class",
+        "Redefining a parent class method in child class",
+        "Deleting inherited methods",
+        "Calling parent methods twice"
+    ],
+    answer: "Redefining a parent class method in child class"
+},
+
+{
+    question: "Which inheritance type allows a class to inherit from multiple parent classes?",
+    options: [
+        "Single Inheritance",
+        "Hierarchical Inheritance",
+        "Multiple Inheritance",
+        "Multilevel Inheritance"
+    ],
+    answer: "Multiple Inheritance"
+},
+
+{
+    question: "Which function is used to access methods of the parent class?",
+    options: [
+        "parent()",
+        "super()",
+        "base()",
+        "inherit()"
+    ],
+    answer: "super()"
+},
+  {
+    question: "What is abstraction in Python?",
+    options: [
+      "Hiding implementation details and showing only essential features",
+      "Creating multiple objects from a class",
+      "Combining multiple classes into one",
+      "Executing code in parallel"
+    ],
+    answer: "Hiding implementation details and showing only essential features"
+  },
+];
+
+
+// =====================================
+// CODING QUESTIONS ARRAY
+// =====================================
+
+const codingQuestions = [
+    {
+        title: "Reverse a String",
+        question: "Write a Python program to reverse a string."
+    },
+    {
+        title: "Find Even Numbers",
+        question: "Write a Python program to print all even numbers from a list."
+    },
+    {
+        title: "Second-smallest Element",
+        question: "Write a Python program to find the second-smallest element in a list."
+    },
+    {
+        title: "Filter Employees Records",
+        question: "Find employees whose salary is greater than 50,000. Table Name : Employee and Columns : Emp_ID, Emp_Name, Department, Salary, City, Hire_Date"
+    },
+    {
+        title: "Count students",
+        question: "Find the count of students in each course. Table Name : Student and Columns : Student_ID, Student_Name, Course_Name, Age, Marks, City, "
+    },
+];
+
+
+// =====================================
+// RENDER MCQ QUESTIONS
+// =====================================
+
+const mcqContainer = document.getElementById("mcqContainer");
+
+function renderMCQs() {
+
+    mcqContainer.innerHTML = "";
+
+    mcqQuestions.forEach((q, index) => {
+
+        const questionDiv = document.createElement("div");
+
+        questionDiv.className = "question";
+        questionDiv.id = `mcq-${index+1}`;
+
+        let optionsHTML = "";
+
+        q.options.forEach( option => {
+
+            optionsHTML += `
+                <label class="option">
+                    <input
+                        type="radio"
+                        name="question_${index + 1}"
+                        value="${option}"
+                    >
+                    ${option}
+                </label>
+            `;
+
+        });
+
+        questionDiv.innerHTML = `
+            <h3>Q${index + 1}. ${q.question}</h3>
+            ${optionsHTML}
+        `;
+
+        mcqContainer.appendChild(questionDiv);
+
+    });
+
+}
+
+
+// =====================================
+// RENDER CODING QUESTIONS
+// =====================================
+
+const codingContainer =
+    document.getElementById("codingContainer");
+
+
+function renderCodingQuestions() {
+
+    codingContainer.innerHTML = "";
+
+    codingQuestions.forEach((q, index) => {
+
+        const questionDiv = document.createElement("div");
+
+        questionDiv.className = "question";
+        questionDiv.id = `coding-${index+1}`;
+
+        questionDiv.innerHTML = `
+            <h3>Q${index + 1}. ${q.title}</h3>
+
+            <div>${q.question}</div>
+
+            <textarea
+                id="coding_${index + 1}"
+                placeholder="Write your Python code here..."
+                spellcheck="false"
+            ></textarea>
+        `;
+
+        codingContainer.appendChild(questionDiv);
+
+    });
+}
+
+
+// =====================================
+// SUBMIT MCQ AND SHOW RESULT
+// =====================================
+
+let mcqSubmitted = false;
+let mcqScore = 0;
+
+document.getElementById("mcqForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    mcqScore = 0;
+
+    mcqQuestions.forEach((q,index) => {
+
+        const selected = document.querySelector(
+            `input[name="question_${index + 1}"]:checked`
+        );
+
+        if (selected && selected.value === q.answer) {
+            mcqScore++;
+
+            // new to color
+            document.querySelector( `#mcq-${index+1}` ).style.boxShadow="0px 0px 4px green"
+        }
+        else{
+
+            // new to color
+            document.querySelector( `#mcq-${index+1}` ).style.boxShadow="0px 0px 4px red"
+
+        }
+
+    });
+
+    mcqSubmitted = true;
+
+    const total = mcqQuestions.length;
+
+    const percentage = total
+        ? ((mcqScore / total) * 100).toFixed(2)
+        : 0;
+
+    document.getElementById("result").innerHTML = `
+        <div class="result-box">
+            <h2>Test Result</h2>
+            <h1>${mcqScore} / ${total}</h1>
+            <p>Percentage: ${percentage}%</p>
+            <p>
+                ${
+                    mcqScore === total
+                    ? "Excellent! All answers are correct."
+                    : "Keep practicing. You can improve!"
+                }
+            </p>
+        </div>
+    `;
+
+    // Prevent changing answers after submission
+    document.querySelectorAll(
+        '#mcqForm input[type="radio"]'
+    ).forEach(input => {
+        input.disabled = true;
+    });
+
+    document.getElementById("submitMcq").disabled = true;
+
+});
+
+
+// =====================================
+// DOWNLOAD ALL QUESTIONS AND ANSWERS
+// =====================================
+
+document.getElementById("downloadBtn")
+.addEventListener("click", function() {
+
+    let content = "";
+
+    content += "PYTHON PROGRAMMING TEST\n";
+    content += "=======================\n\n";
+
+    // MCQ QUESTIONS
+
+    content += "PART 1: MULTIPLE CHOICE QUESTIONS\n";
+    content += "---------------------------------\n\n";
+
+    mcqQuestions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            `input[name="question_${index + 1}"]:checked`
+        );
+
+        content += `Q${index + 1}. ${q.question}\n`;
+
+        content += `Correct Answer: ${q.answer}\n`;
+
+        content += `Your Answer: ${
+            selected ? selected.value : "Not Answered"
+        }\n\n`;
+
+    });
+
+    // MCQ RESULT
+
+    content += "MCQ RESULT\n";
+    content += "-----------\n";
+
+    if (mcqSubmitted) {
+        content += `Score: ${mcqScore}/${mcqQuestions.length}\n`;
+
+        const percentage = mcqQuestions.length
+            ? (mcqScore / mcqQuestions.length * 100).toFixed(2)
+            : 0;
+
+        content += `Percentage: ${percentage}%\n\n`;
+    } else {
+        content += "MCQ test not submitted yet.\n\n";
+    }
+
+    // CODING QUESTIONS
+
+    content += "PART 2: CODING QUESTIONS\n";
+    content += "------------------------\n\n";
+
+    codingQuestions.forEach((q, index) => {
+
+        const userCode = document.getElementById(
+            `coding_${index + 1}`
+        ).value;
+
+        content += `Q${index + 1}. ${q.title}\n`;
+        content += `${q.question}\n`;
+
+        content += "Your Answer:\n";
+        content += userCode || "Not Answered";
+
+        content += "\n\n------------------------\n\n";
+
+    });
+
+
+    // 
+    content = content.replaceAll( '<pre>', '' )
+    content = content.replaceAll( '</pre>', '' )
+    content = content.replaceAll( '<cde>', '' )
+    content = content.replaceAll( '</cde>', '' )
+
+    // CREATE TXT FILE
+
+    const blob = new Blob(
+        [content],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "PythonTest1.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+});
+
+
+// =====================================
+// INITIALIZE APPLICATION
+// =====================================
+
+renderMCQs();
+renderCodingQuestions(); 
+</script>
+
+
+<script>
+    const textboxes = document.querySelectorAll('textarea')
+    textboxes.forEach( e=>{  
+        e.addEventListener( 'keydown', addIndent )
+    } )
+
+    function addIndent(event){
+        const spaces = '    '
+        console.log( event )
+        if( event.key == 'Tab' ){
+            event.preventDefault()
+            const start = this.selectionStart
+            const end = this.selectionEnd
+            this.value = this.value.substring(0, start) + spaces + this.value.substring(end)
+            this.selectionStart = this.selectionEnd = start + spaces.length
+        }
+    }
+</script>
+</body>
+</html>
